@@ -1,0 +1,326 @@
+:root {
+    --bg1: #0f172a;
+    --bg2: #0b1220;
+    --card: rgba(255, 255, 255, 0.06);
+    --accent1: #7dd3fc;
+    --accent2: #60a5fa;
+    --glass: rgba(255, 255, 255, 0.04);
+    --text: #f8f9fa;
+    --muted: #c5d0e0;
+    --radius: 18px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+.bg-decor {
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(closest-side circle at 10% 20%, rgba(96, 165, 250, 0.08), transparent 20%),
+        radial-gradient(closest-side circle at 85% 70%, rgba(125, 211, 252, 0.06), transparent 20%);
+    pointer-events: none;
+}
+
+
+
+.card {
+    width: 100%;
+    max-width: 780px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(8px) saturate(1.05);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    position: relative;
+}
+
+.search input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    color: var(--text);
+    outline: none;
+    font-size: 15px;
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.search button {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: #04263b;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(96, 165, 250, 0.12);
+}
+
+.weather-main {
+    padding: 18px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    margin-top: 15px;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.loaction h2 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 0.2px;
+    font-weight: 700;
+}
+
+.loaction p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.icon svg {
+    filter: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+}
+
+.temps {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.temp-large {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.temp-large #temp {
+    font-size: 44px;
+}
+
+.temp-large .feels {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+.details {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    align-items: center;
+    margin-top: 8px;
+}
+
+.detail {
+    font-size: 14px;
+    background: var(--glass);
+    padding: 8px 12px;
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+}
+
+.forecast {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    overflow: auto;
+    padding-bottom: 6px;
+}
+
+.fcard {
+    min-width: 72px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.005));
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.credits {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .temp-large {
+        font-size: 36px;
+    }
+
+    .top {
+        gap: 8px;
+    }
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0)
+    }
+
+    20% {
+        transform: translateX(-6px)
+    }
+
+    40% {
+        transform: translateX(6px)
+    }
+
+    60% {
+        transform: translateX(-4px)
+    }
+
+    80% {
+        transform: translateX(4px)
+    }
+
+    100% {
+        transform: translateX(0)
+    }
+}
+
+input.shake {
+    animation: shake 0.36s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.weather-main.loaded {
+    animation: fadeIn 0.6s ease;
+}
+
+body,
+.weather-main,
+.card {
+    transition: background 2.5s ease-in-out, color 1.5s ease, box-shadow 1.5s ease;
+}
+
+.search button:hover {
+    transform: translate(-1px) scale(1.03);
+    box-shadow: 0 8px 22px rgba(96, 165, 250, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#temp,
+#weatherIcon img {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#weatherIcon img {
+    animation: floaty 5s ease-in-out infinite alternate;
+}
+
+#weatherIcon img {
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+}
+
+@keyframes floaty {
+    from {
+        transform: translateY(0px);
+    }
+
+    to {
+        transform: translateY(-6px);
+    }
+}
+
+.fcard:hover {
+    transform: translateY(-4px);
+    transition: transform 0.3s ease;
+}
+
+@keyframes skyMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body {
+  background-size: 400% 400%;
+  animation: skyMove 90s ease-in-out infinite;
+  transition: background-image 2.5s ease-in-out;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 1s ease;
+}
+
+.card,
+.weather-main {
+    position: relative;
+    z-index: 1;
+}
+
+.weather-icon {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  backdrop-filter: blur(3px);
+}
+
+.no-icon {
+  font-size: 3rem;
+  opacity: 0.9;
+}

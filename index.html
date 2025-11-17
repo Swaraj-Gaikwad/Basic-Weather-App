@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <main class="app">
+        <div class="bg-decor">
+
+        </div>
+
+        <div class="overlay"></div>
+
+        <section class="card">
+            <form id="searchForm" class="search">
+                <input id="cityInput" type="search" placeholder="Search for a city..." aria-label="search city"
+                    required>
+                <button type="submit" aria-label="Search">🔍</button>
+            </form>
+
+            <div class="weather-main" id="weatherCard" aria-live="polite">
+                <div class="top">
+                    <div class="location">
+                        <h2 id="cityName">--</h2>
+                        <p id="dateText">--</p>
+                    </div>
+                    <div class="icon" id="weatherIcon" aria-hidden="true">
+                        <!-- simple SVG placeholder -->
+                        <svg width="80" height="80" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="28" r="10" fill="url(#g)" />
+                            <path d="M16 44c3-6 9-10 16-10s13 4 16 10H16z" fill="rgba(255,255,255,0.08)" />
+                            <defs>
+                                <linearGradient id="g" x1="0" x2="1">
+                                    <stop offset="0" stop-color="#FFD166" />
+                                    <stop offset="1" stop-color="#FF6B6B" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="temps">
+                    <div class="temp-large">
+                        <span id="temp">16°C</span>
+                        <span class="feels" id="feels">--</span>
+                    </div>
+                    <div class="details">
+                        <div class="detail"><strong id="desc">--</strong></div>
+                        <div class="detail">Humidity: <span id="humidity">--</span></div>
+                        <div class="detail">Wind: <span id="wind">--</span></div>
+                    </div>
+                </div>
+
+                <div class="forecast" id="forecast">
+                    <div class="fcard"><div>Now</div><div>--</div></div>
+                    <div class="fcard"><div>12PM</div><div>--</div></div>
+                    <div class="fcard"><div>3PM</div><div>--</div></div>
+                    <div class="fcard"><div>6PM</div><div>--</div></div>
+                </div>
+            </div>
+
+            <footer class="credits">Built with ❤️</footer>
+
+        </section>
+
+    </main>
+
+    <script src="/script.js"></script>
+
+</body>
+
+</html>
